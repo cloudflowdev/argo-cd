@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Snyk test report</title>
-  <meta name="description" content="115 known vulnerabilities found in 22524 vulnerable dependency paths.">
+  <meta name="description" content="116 known vulnerabilities found in 22525 vulnerable dependency paths.">
   <base target="_blank">
   <link rel="icon" type="image/png" href="https://res.cloudinary.com/snyk/image/upload/v1468845142/favicon/favicon.png"
     sizes="194x194">
@@ -492,7 +492,7 @@
               <div class="header-wrap">
                   <h1 class="project__header__title">Snyk test report</h1>
     
-                <p class="timestamp">June 7th 2026, 12:57:55 am (UTC+00:00)</p>
+                <p class="timestamp">June 14th 2026, 12:59:51 am (UTC+00:00)</p>
               </div>
               <div class="source-panel">
                 <span>Scanned the following paths:</span>
@@ -506,8 +506,8 @@
               </div>
     
               <div class="meta-counts">
-                <div class="meta-count"><span>115</span> <span>known vulnerabilities</span></div>
-                <div class="meta-count"><span>22524 vulnerable dependency paths</span></div>
+                <div class="meta-count"><span>116</span> <span>known vulnerabilities</span></div>
+                <div class="meta-count"><span>22525 vulnerable dependency paths</span></div>
                 <div class="meta-count"><span>3224</span> <span>dependencies</span></div>
               </div><!-- .meta-counts -->
             </div><!-- .layout-container--short -->
@@ -8273,6 +8273,7 @@
               <!-- Overview -->
               <h2 id="overview">Overview</h2>
         <p>Affected versions of this package are vulnerable to Improper Authentication via the <code>ToASCII</code> and <code>ToUnicode</code> functions. An attacker can bypass hostname validation by submitting Punycode-encoded labels that decode to ASCII-only labels, potentially leading to privilege escalation in applications that rely on these functions for security checks.</p>
+        <p><strong>Note:</strong> The fix depends on the Go toolchain in use having Unicode version 16 or later, which is planned for the 1.27 release.</p>
         <h2 id="remediation">Remediation</h2>
         <p>Upgrade <code>golang.org/x/net/idna</code> to version 0.54.0 or higher.</p>
         <h2 id="references">References</h2>
@@ -8846,6 +8847,8 @@
               <!-- Overview -->
               <h2 id="overview">Overview</h2>
         <p>Affected versions of this package are vulnerable to Directory Traversal via unsanitized input in the <code>prefix</code>, <code>postfix</code>, or <code>dir</code> parameters during path construction. An attacker can create files outside the intended temporary directory, potentially overwriting or placing files in sensitive locations, by supplying crafted values containing traversal sequences or absolute paths.</p>
+        <p><strong>Note:</strong></p>
+        <p>The fix for this issue was incomplete and led to a bypass, known as <a href="https://security.snyk.io/vuln/SNYK-JS-TMP-17315641">CVE-2026-49982</a>. Users are recommended to upgrade to version 0.2.7 to get a complete fix for this issue.</p>
         <h2 id="details">Details</h2>
         <p>A Directory Traversal attack (also known as path traversal) aims to access files and directories that are stored outside the intended folder. By manipulating files with &quot;dot-dot-slash (../)&quot; sequences and its variations, or by using absolute file paths, it may be possible to access arbitrary files and directories stored on file system, including application source code, configuration, and other critical system files.</p>
         <p>Directory Traversal vulnerabilities can be generally divided into two types:</p>
@@ -8877,6 +8880,102 @@
         
             <div class="cta card__cta">
                 <p><a href="https://snyk.io/vuln/SNYK-JS-TMP-16881240">More about this vulnerability</a></p>
+            </div>
+        
+        </div><!-- .card -->
+        <div class="card card--vuln  disclosure--not-new severity--high" data-snyk-test="high">
+            <h2 class="card__title">Directory Traversal</h2>
+            <div class="card__section">
+        
+                <div class="card__labels">
+                    <div class="label label--high">
+                        <span class="label__text">high severity</span>
+                    </div>
+                    <div class="label label--exploit">
+                        <span class="label__text">Exploit: Proof of Concept</span>
+                    </div>
+                </div>
+        
+                <hr/>
+        
+                <ul class="card__meta">
+                    <li class="card__meta__item">
+                        Manifest file: /argo-cd <span class="list-paths__item__arrow">›</span> ui-test/yarn.lock
+                    </li>
+                    <li class="card__meta__item">
+                        Package Manager: npm
+                    </li>
+                    <li class="card__meta__item">
+                            Vulnerable module:
+        
+                            tmp
+                    </li>
+        
+                    <li class="card__meta__item">Introduced through:
+        
+        
+                                    ui-test@1.0.0, selenium-webdriver@4.33.0 and others
+                    </li>
+                </ul>
+        
+                <hr/>
+        
+        
+                        <h3 class="card__section__title">Detailed paths</h3>
+        
+                    <ul class="card__meta__paths">
+                                <li>
+                                <span class="list-paths__item__introduced"><em>Introduced through</em>:
+                                        ui-test@1.0.0
+                                         <span class="list-paths__item__arrow">›</span> 
+                                        selenium-webdriver@4.33.0
+                                         <span class="list-paths__item__arrow">›</span> 
+                                        tmp@0.2.5
+                                        
+                                </span>
+        
+                            </li>
+                    </ul><!-- .list-paths -->
+        
+            </div><!-- .card__section -->
+        
+              <hr/>
+              <!-- Overview -->
+              <h2 id="overview">Overview</h2>
+        <p>Affected versions of this package are vulnerable to Directory Traversal due to the improper sanitization of non-string values in the <code>prefix</code>, <code>postfix</code>, or <code>dir</code> parameters during path construction. An attacker can create files outside the intended temporary directory, potentially overwriting or placing files in sensitive locations, by supplying crafted values containing traversal sequences or absolute paths.</p>
+        <p><strong>Note:</strong></p>
+        <p>This issue is due to an incomplete fix for <a href="https://security.snyk.io/vuln/SNYK-JS-TMP-16881240">CVE-2026-44705</a>. Added <code>_assertPath</code> as a guard does not account for non-string values.</p>
+        <h2 id="details">Details</h2>
+        <p>A Directory Traversal attack (also known as path traversal) aims to access files and directories that are stored outside the intended folder. By manipulating files with &quot;dot-dot-slash (../)&quot; sequences and its variations, or by using absolute file paths, it may be possible to access arbitrary files and directories stored on file system, including application source code, configuration, and other critical system files.</p>
+        <p>Directory Traversal vulnerabilities can be generally divided into two types:</p>
+        <ul>
+        <li><strong>Information Disclosure</strong>: Allows the attacker to gain information about the folder structure or read the contents of sensitive files on the system.</li>
+        </ul>
+        <p><code>st</code> is a module for serving static files on web pages, and contains a <a href="https://snyk.io/vuln/npm:st:20140206">vulnerability of this type</a>. In our example, we will serve files from the <code>public</code> route.</p>
+        <p>If an attacker requests the following URL from our server, it will in turn leak the sensitive private key of the root user.</p>
+        <pre><code>curl http://localhost:8080/public/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/root/.ssh/id_rsa
+        </code></pre>
+        <p><strong>Note</strong> <code>%2e</code> is the URL encoded version of <code>.</code> (dot).</p>
+        <ul>
+        <li><strong>Writing arbitrary files</strong>: Allows the attacker to create or replace existing files. This type of vulnerability is also known as <code>Zip-Slip</code>.</li>
+        </ul>
+        <p>One way to achieve this is by using a malicious <code>zip</code> archive that holds path traversal filenames. When each filename in the zip archive gets concatenated to the target extraction folder, without validation, the final path ends up outside of the target folder. If an executable or a configuration file is overwritten with a file containing malicious code, the problem can turn into an arbitrary code execution issue quite easily.</p>
+        <p>The following is an example of a <code>zip</code> archive with one benign file and one malicious file. Extracting the malicious file will result in traversing out of the target folder, ending up in <code>/root/.ssh/</code> overwriting the <code>authorized_keys</code> file:</p>
+        <pre><code>2018-04-15 22:04:29 .....           19           19  good.txt
+        2018-04-15 22:04:42 .....           20           20  ../../../../../../root/.ssh/authorized_keys
+        </code></pre>
+        <h2 id="remediation">Remediation</h2>
+        <p>Upgrade <code>tmp</code> to version 0.2.7 or higher.</p>
+        <h2 id="references">References</h2>
+        <ul>
+        <li><a href="https://github.com/raszi/node-tmp/security/advisories/GHSA-7c78-jf6q-g5cm">GitHub Advisory</a></li>
+        <li><a href="https://github.com/raszi/node-tmp/commit/ce787f37aaacccad921ae90990c9da33481fe59c">GitHub Commit</a></li>
+        </ul>
+        
+              <hr/>
+        
+            <div class="cta card__cta">
+                <p><a href="https://snyk.io/vuln/SNYK-JS-TMP-17315641">More about this vulnerability</a></p>
             </div>
         
         </div><!-- .card -->
@@ -291874,9 +291973,10 @@
         <h3 id="for-more-information-on-this-vulnerability-type">For more information on this vulnerability type:</h3>
         <p><a href="https://github.com/HoLyVieR/prototype-pollution-nsec18/blob/master/paper/JavaScript_prototype_pollution_attack_in_NodeJS.pdf">Arteau, Olivier. “JavaScript prototype pollution attack in NodeJS application.” GitHub, 26 May 2018</a></p>
         <h2 id="remediation">Remediation</h2>
-        <p>Upgrade <code>axios</code> to version 1.16.0 or higher.</p>
+        <p>Upgrade <code>axios</code> to version 0.32.0, 1.16.0 or higher.</p>
         <h2 id="references">References</h2>
         <ul>
+        <li><a href="https://github.com/axios/axios/commit/2af6116a957b1dd1b32056181326da8a5540d3bc">GitHub Commit</a></li>
         <li><a href="https://github.com/axios/axios/commit/9d92bcd32639d1eea5b89f03ae45f248d3bb058e">GitHub Commit</a></li>
         <li><a href="https://github.com/axios/axios/security/advisories/GHSA-35jp-ww65-95wh">Maintainer&#39;s Advisory</a></li>
         </ul>
